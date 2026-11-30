@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'PillPal — Your medicine, remembered',
-  description: 'A demo voice-first medicine companion for patients, caregivers, and pharmacists to coordinate care and simulated refills.',
+  description: 'A demo voice-first medicine companion for patients and caregivers to coordinate care and simulated refills.',
   generator: 'v0.app',
   icons: {
     icon: [

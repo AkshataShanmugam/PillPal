@@ -1,0 +1,138 @@
+Prompt
+
+What was asked
+Write the prompt you would give an AI app builder to create a working prototype of your idea: the users, the voice flow step by step, what it says back, and how it handles noise, accents and mixed languages.
+
+What your prompt should cover
+Your users. Who they are, and the languages and accents they speak in.
+The voice flow, step by step. What people say at each step, and what the product says or shows back.
+When things go wrong. Noise, accents, mixed languages and misheard input, and what the product does in each case.
+Enough detail to build. Specific enough that two builders would produce nearly the same prototype.
+How your submission is evaluated
+An AI check reads your prompt when you submit. If it passes, Activity 2 is complete and Activity 3 unlocks on 20 Nov.
+It checks that this is a real prompt someone could give an AI app builder.
+Scoring weighs the voice flow most, then how you handle things going wrong and how buildable it is.
+Up to 50 points toward your Round 1 total.
+Between 80 and 800 words.
+PillPal – Voice-First Medicine Identification and Refill Assistant
+Build a working mobile prototype of PillPal, a voice-first medicine identification and refill assistant for elderly Indian patients.
+
+
+Context
+1. Target Users
+Primary users: Elderly Indian patients with limited English proficiency, poor eyesight, difficulty typing or trouble remembering medicine names and dosages.
+Secondary users: Adult children, caregivers and local pharmacists.
+Support English, Hindi, Marathi, Tamil, Telugu and additional Indian languages wherever supported by Wispr Flow.
+Account for regional accents, pronunciation differences, slow speech, pauses and common variations in medicine names.
+
+Multilingual requirements:
+Allow patients or caregivers to select and change their preferred language.
+Use that language for greetings, instructions and spoken responses.
+Support natural mixed-language speech without forcing users to switch languages.
+Keep medicine names, strengths, schedules and prescriptions language-independent.
+Use reusable localization and extensible language support, not hardcoded translations or predefined phrases.
+
+2. Main Voice Flow
+Step 1 – Patient Setup
+A caregiver or pharmacist creates a patient profile and adds:
+Medicine names and verified dosages.
+Prescribed schedules.
+Photographs of medicine strips.
+Spoken nicknames such as "morning BP tablet".
+
+Patients can listen to their saved medicine list.
+
+Step 2 – Start Speaking
+Display a simple home screen with one large microphone button and a greeting in the selected language.
+
+Example Hindi greeting: "Namaste! Aapko kis medicine ke baare mein jaanna hai?"
+
+Example inputs (demonstration only):
+English: "My thyroid tablet is almost finished."
+Marathi (English script): "Majhi sakalchi BP tablet sampat aali aahe."
+Telugu (English script): "Naa morning BP tablet aipoyindi."
+
+Do not hardcode these phrases. Understand natural speech variations.
+
+Step 3 – Understand and Match
+Convert speech to text, identify the language and match the description against the patient's caregiver-verified medicine list using medicine names, nicknames, schedules, strip photographs and patient profile context.
+
+Support regional pronunciation, accents, pauses and mixed-language speech. Never substitute an unverified external medicine database for the patient's prescription.
+
+Step 4 – Confirm Identification
+Read the identified medicine aloud in the selected language.
+
+Example Hindi: "Aapki morning BP medicine Amlodipine 5 mg hai. Kya aap isi medicine ki baat kar rahe hain?" (Your morning blood pressure medicine is Amlodipine 5 mg. Is this the medicine you are referring to?)
+
+Display the strip photograph and two large buttons: YES and NO.
+
+Never assume a match is correct. Explicit patient confirmation is mandatory.
+
+Step 5 – Refill Request
+After the patient confirms the medicine, ask in their selected language.
+
+Example Tamil (English script): "Indha medicine refill pannanuma?" (Would you like to send a refill request for this medicine?)
+
+On confirmation, prepare a request containing:
+
+Medicine name and verified strength.
+Strip photograph and patient details.
+Prescribed schedule and request timestamp.
+
+Send simulated SMS/call notifications to the caregiver. Never automatically place paid orders.
+
+Step 6 – Final Feedback
+Provide spoken feedback in the selected language.
+English example: "Your refill request has been sent. Your family member or pharmacist will contact you to confirm it."
+
+Display status: Pending Confirmation.
+
+3. Handling Difficult Situations
+Background noise: Ask patients to repeat slowly or move somewhere quieter. Never guess.
+Different accents: Accommodate regional pronunciation without assuming pronunciation based on language preference.
+Mixed languages: Support natural code-switching across English and Indian languages.
+Misheard names: Display interpreted text, play it aloud and show the matching photograph before confirmation.
+Multiple matches: Display and read out alternatives. Let patients choose; never automatically select one.
+No match: Explain that the medicine could not be identified.
+Connectivity or microphone failure: Display an error, preserve the verified medicine list and offer retry or caregiver contact.
+4. Safety and Prototype Requirements
+
+Never recommend medicines, invent dosages, change prescriptions, advise stopping medication, suggest substitutions or automatically place paid orders.
+
+Only use caregiver-verified prescriptions. Require explicit patient confirmation for identification and human verification for every refill request.
+
+Build an accessible mobile interface featuring:
+
+Large buttons, readable text and high contrast.
+Microphone status and spoken responses.
+Medicine photographs and patient profiles.
+Multilingual language selection.
+Request history, error messages and caregiver contact.
+
+Include sample patient profiles and verified medicine data for testing without real pharmacy integration.
+
+Use live integrations wherever available, including Wispr Flow for speech recognition and appropriate multilingual text-to-speech services. If live services are unavailable, provide clearly identified simulations.
+
+Multilingual Implementation
+Build reusable localization for all interface text.
+Store language preferences in patient profiles.
+Allow language changes.
+Keep medicine matching independent of interface language.
+Support adding languages without rebuilding workflows.
+Communicate unsupported speech services and offer alternatives or caregiver assistance.
+
+Example sentences are demonstration data only.
+
+5. Final Prototype Deliverable
+
+Demonstrate the complete journey from natural speech to verified medicine identification, patient confirmation and refill submission for human approval.
+
+Include:
+
+Functional multilingual interface.
+Sample patients, verified prescriptions and strip photographs.
+Voice recognition and spoken responses.
+Medicine matching and YES/NO confirmation.
+Refill creation and simulated caregiver/pharmacist notifications.
+Pending Confirmation status and request history.
+Error handling and retry functionality.

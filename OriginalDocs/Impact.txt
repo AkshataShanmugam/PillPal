@@ -1,0 +1,30 @@
+Impact
+
+What was asked
+Describe the impact if your idea worked: who benefits and roughly how many, what changes for them, how you'd know it worked, and the main risk.
+
+What your answer should cover
+Who benefits. The people whose day changes, and roughly how many.
+What changes. What changes for them compared with how they manage today.
+How you'd know it worked. A measurable signal, ideally with a target.
+The main risk. The biggest risk or limit, stated honestly.
+How your submission is evaluated
+An AI check reads your answer when you submit. If it passes, Round 1 is complete.
+It checks that this is a real description of your idea's impact.
+Scoring weighs who benefits and what changes most, then how you'd measure it, then the main risk.
+Up to 25 points toward your Round 1 total.
+Between 50 and 500 words.
+
+
+Context
+Who benefits, and roughly how many:
+PillPal primarily benefits India's elderly population (60+), estimated at 149 million (10.5%) in 2022. The UNFPA's India Ageing Report 2023 projects this to reach 347 million (20.8%) by 2050. With chronic illnesses affecting a substantial proportion of older adults (Longitudinal Ageing Study of India – LASI), the potential beneficiaries include tens of millions of patients, their adult children and local pharmacists
+
+What changes compared with today:
+Instead of struggling to remember medicine names, read small packaging labels or depend on their children for clarification, elderly patients can simply ask PillPal to identify and confirm the correct medicine and dosage before taking it and supports them during refills. Even when prescriptions, medicine names or dosages change frequently, their verified medicine list can be updated once and then accessed through voice. This promotes independence and reduces medication confusion.
+
+How you'd know it worked:
+In the initial pilot, success would mean at least 75% of medicine identification requests are correctly matched against verified patient records and confirmed by patients. We would also track successful refill requests, reduced caregiver intervention and user satisfaction.
+
+The main risk.
+The biggest risk is misidentification leading to a wrong refill whether from an outdated prescription, two medicines sharing a cue like "morning tablet," or a speech-recognition error. The photo only helps if the patient can see it clearly enough to catch the mistake, which is exactly what this group struggles with. PillPal would therefore rely exclusively on verified prescriptions, require patient confirmation, and keep a mandatory human verification step before every refill and dosage change, with a "call my family" fallback. It would never independently recommend or change medication. That protects trust but limits how much of the workflow can be safely automated.
