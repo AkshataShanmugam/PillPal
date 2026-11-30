@@ -38,7 +38,7 @@ function canAccessPatient(profile: PillPalProfile, patient: PillPalPatient, link
     : links.some((link) => link.patientId === patient.id && link.profileId === profile.id)
 }
 
-// A caregiver may only ever be linked to one patient; a pharmacist may be linked to many.
+// A caregiver may only ever be linked to one patient.
 function caregiverPatientLimitError(profile: PillPalProfile, patientId: string, links: PillPalPatientLink[]): string | null {
   if (profile.role !== 'caregiver') return null
   const existingLink = links.find((link) => link.profileId === profile.id && link.patientId !== patientId)
@@ -140,7 +140,7 @@ export default function PillPalApp() {
   }
 
   function addPatient(patient: Omit<PillPalPatient, 'id' | 'medicines' | 'patientProfileId'>, confirmPatientId?: string): CreatePatientResult {
-    if (!activeProfile || (activeProfile.role !== 'caregiver' && activeProfile.role !== 'pharmacist')) return { status: 'error', message: 'Only a caregiver or pharmacist can create or link a patient.' }
+    if (!activeProfile || activeProfile.role !== 'caregiver') return { status: 'error', message: 'Only a caregiver can create or link a patient.' }
     const normalized = normalizeIndianPhone(patient.phone)
     if (!normalized) return { status: 'error', message: 'Enter a valid 10-digit patient phone number.' }
     const existingPatient = patients.find((item) => item.phone === normalized)
@@ -178,11 +178,11 @@ export default function PillPalApp() {
   }
 
   function shareCaregiver(patientId: string, phone: string) {
-    if (!activeProfile || (activeProfile.role !== 'caregiver' && activeProfile.role !== 'pharmacist')) return 'Only a linked caregiver or pharmacist can manage demo sharing.'
+    if (!activeProfile || activeProfile.role !== 'caregiver') return 'Only a linked caregiver can manage demo sharing.'
     const normalized = normalizeIndianPhone(phone)
     if (!normalized) return 'Enter a valid 10-digit number or a +91 number with 10 digits.'
-    const recipient = profiles.find((item) => item.phone === normalized && (item.role === 'caregiver' || item.role === 'pharmacist'))
-    if (!recipient) return 'No registered caregiver or pharmacist has that phone number in this demo.'
+    const recipient = profiles.find((item) => item.phone === normalized && item.role === 'caregiver')
+    if (!recipient) return 'No registered caregiver has that phone number in this demo.'
     if (!visiblePatients.some((item) => item.id === patientId)) return 'Patient profile not found in your linked care list.'
     if (patientLinks.some((link) => link.patientId === patientId && link.profileId === recipient.id)) return 'That care-team member is already linked to this patient.'
     const limitError = caregiverPatientLimitError(recipient, patientId, patientLinks)
@@ -201,7 +201,7 @@ export default function PillPalApp() {
   }
 
   function addMedicine(patientId: string, draft: MedicineDraft) {
-    if (!activeProfile || (activeProfile.role !== 'caregiver' && activeProfile.role !== 'pharmacist')) return
+    if (!activeProfile || activeProfile.role !== 'caregiver') return
     const { catalog: nextCatalog, entry } = findOrCreateCatalogEntry(catalog, draft.name, draft.dose, draft.photo)
     setCatalog(nextCatalog)
     logger.info('app.addMedicine', 'Medicine added to patient', { patientId, catalogId: entry.id })
@@ -209,7 +209,7 @@ export default function PillPalApp() {
   }
 
   function updateMedicine(patientId: string, medicineId: string, draft: MedicineDraft) {
-    if (!activeProfile || (activeProfile.role !== 'caregiver' && activeProfile.role !== 'pharmacist')) return
+    if (!activeProfile || activeProfile.role !== 'caregiver') return
     const { catalog: nextCatalog, entry } = findOrCreateCatalogEntry(catalog, draft.name, draft.dose, draft.photo)
     setCatalog(nextCatalog)
     logger.info('app.updateMedicine', 'Medicine updated, verification reset', { patientId, medicineId, catalogId: entry.id })
@@ -217,7 +217,7 @@ export default function PillPalApp() {
   }
 
   function verifyMedicine(patientId: string, medicineId: string) {
-    if (!activeProfile || (activeProfile.role !== 'caregiver' && activeProfile.role !== 'pharmacist')) return
+    if (!activeProfile || activeProfile.role !== 'caregiver') return
     logger.info('app.verifyMedicine', 'Medicine verified', { patientId, medicineId, verifiedBy: activeProfile.name })
     updatePatient(patientId, (patient) => ({ ...patient, medicines: patient.medicines.map((medicine) => medicine.id === medicineId ? { ...medicine, verifiedBy: activeProfile.name } : medicine) }))
   }
@@ -236,7 +236,7 @@ export default function PillPalApp() {
   }
 
   function updateRefill(refillId: string, status: PillPalRefill['status']) {
-    if (!activeProfile || (activeProfile.role !== 'caregiver' && activeProfile.role !== 'pharmacist')) return
+    if (!activeProfile || activeProfile.role !== 'caregiver') return
     const refill = refills.find((item) => item.id === refillId && visiblePatientIds.has(item.patientId))
     if (!refill) return
     logger.info('app.updateRefill', 'Refill status updated', { refillId, status })

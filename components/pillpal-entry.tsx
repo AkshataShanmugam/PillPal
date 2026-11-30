@@ -11,7 +11,7 @@ type EntryProps = {
   onRegister: (profile: Omit<PillPalProfile, 'id'>) => string | null
 }
 
-const roleLabels: Record<PillPalRole, string> = { patient: 'Patient', caregiver: 'Caregiver', pharmacist: 'Pharmacist' }
+const roleLabels: Record<PillPalRole, string> = { patient: 'Patient', caregiver: 'Caregiver' }
 
 export default function PillPalEntry({ profiles, onChooseDemo, onSignIn, onRegister }: EntryProps) {
   const [mode, setMode] = useState<'welcome' | 'signin' | 'register'>('welcome')
@@ -39,11 +39,11 @@ export default function PillPalEntry({ profiles, onChooseDemo, onSignIn, onRegis
 
         {mode === 'welcome' && <>
           <div className="pp-demo-profiles" aria-label="Sample roles">
-            {(['patient', 'caregiver', 'pharmacist'] as const).map((sampleRole) => {
+            {(['patient', 'caregiver'] as const).map((sampleRole) => {
               const profile = profiles.find((item) => item.role === sampleRole)
               if (!profile) return null
               return <button className="pp-demo-profile" key={profile.id} onClick={() => onChooseDemo(profile.id)}>
-                <span className={`pp-demo-profile-icon ${profile.role}`}>{profile.role === 'patient' ? <Pill /> : profile.role === 'pharmacist' ? <Pill /> : <ShieldCheck />}</span>
+                <span className={`pp-demo-profile-icon ${profile.role}`}>{profile.role === 'patient' ? <Pill /> : <ShieldCheck />}</span>
                 <span><strong>{roleLabels[profile.role]} sample</strong><small>Open demo view</small></span><ArrowRight aria-hidden="true" />
               </button>
             })}
@@ -55,7 +55,7 @@ export default function PillPalEntry({ profiles, onChooseDemo, onSignIn, onRegis
         {mode !== 'welcome' && <form className="pp-entry-form" onSubmit={submit}>
           {mode === 'register' && <>
             <label>Name<input autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" /></label>
-            <label>Role<select value={role} onChange={(event) => setRole(event.target.value as PillPalRole)}><option value="caregiver">Caregiver</option><option value="pharmacist">Pharmacist</option><option value="patient">Patient</option></select></label>
+            <label>Role<select value={role} onChange={(event) => setRole(event.target.value as PillPalRole)}><option value="caregiver">Caregiver</option><option value="patient">Patient</option></select></label>
           </>}
           <label>Phone number<input type="tel" inputMode="tel" autoComplete="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="10 digits or +91…" /></label>
           <p className="pp-entry-hint">Use a number you have permission to use. Numbers are normalized to +91 format.</p>

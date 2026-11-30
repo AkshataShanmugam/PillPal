@@ -71,7 +71,6 @@ a { color: inherit; text-decoration: none; }
 .pp-demo-profile > svg { width: 16px; color: #66816c; }
 .pp-demo-profile-icon { display: grid; flex: 0 0 39px; width: 39px; height: 39px; place-items: center; border-radius: 12px; color: #557861; background: #eaf2e9; }
 .pp-demo-profile-icon svg { width: 18px; }
-.pp-demo-profile-icon.pharmacist { color: #8c684f; background: #f7ece3; }
 .pp-entry-primary,.pp-entry-secondary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 9px; border: 1px solid #326d58; border-radius: 10px; background: #326d58; color: #fff; font-size: var(--fs-label); font-weight: 650; }
 .pp-entry-primary svg { width: 16px; }
 .pp-entry-secondary { border-color: #e4e9e1; background: #fff; color: #41634b; }
@@ -149,12 +148,12 @@ a { color: inherit; text-decoration: none; }
 .pp-match-card button.pp-yes-button { background: #326d58; color: #fff; }
 .pp-transcript-preview { margin: 9px 0 0; padding: 9px; border: 1px solid #e8eee5; border-radius: 12px; background: #f6f8f3; color: #506656; font-size: var(--fs-body); line-height: 1.45; }
 .pp-candidate-list { display: flex; flex-direction: column; gap: 8px; margin-top: 9px; }
-.pp-candidate-item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px; border: 1px solid #e8eee5; border-radius: 12px; background: #f6f8f3; color: #293b30; text-align: left; }
+.pp-candidate-item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px; border: 1px solid #e8eee5; border-radius: 12px; background: #f6f8f3; color: #293b30; }
 .pp-candidate-item:hover { border-color: #9cb9a1; background: #f1f7ee; }
 .pp-candidate-item .pp-strip-photo { max-height: 44px; margin: 0; flex: 0 0 auto; }
-.pp-candidate-item span { display: flex; flex-direction: column; gap: 2px; }
-.pp-candidate-item small { color: #5c6b60; font-size: var(--fs-caption); }
-.pp-candidate-item strong { font-size: var(--fs-body); }
+.pp-candidate-select { display: flex; flex: 1; flex-direction: column; gap: 2px; min-height: 48px; border: 0; background: transparent; color: inherit; text-align: left; }
+.pp-candidate-select small { color: #5c6b60; font-size: var(--fs-caption); }
+.pp-candidate-select strong { font-size: var(--fs-body); }
 .pp-refill-confirm { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 .pp-refill-confirm p { flex: 1 1 100%; }
 .pp-refill-confirm button { width: 100%; }
@@ -177,6 +176,11 @@ a { color: inherit; text-decoration: none; }
 .pp-medicine-copy strong,.pp-caregiver-row strong,.pp-refill-row strong { color: #405047; font-size: var(--fs-body); }
 .pp-medicine-copy span,.pp-medicine-copy small,.pp-caregiver-row small,.pp-refill-row small { color: #5c6b60; font-size: var(--fs-caption); line-height: 1.4; }
 .pp-strip-photo { display: block; max-width: 100%; max-height: 92px; margin-top: 4px; border-radius: 8px; object-fit: contain; object-position: left; }
+.pp-photo-trigger { display: inline-block; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.pp-photo-trigger:focus-visible { outline: 3px solid #85ab91; outline-offset: 2px; border-radius: 8px; }
+.pp-lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(20, 28, 22, .88); cursor: zoom-out; }
+.pp-lightbox-image { max-width: min(92vw, 720px); max-height: 86vh; object-fit: contain; border-radius: 14px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.35); cursor: default; }
+.pp-lightbox-close { position: fixed; top: max(16px, env(safe-area-inset-top, 0px)); right: 16px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #293b30; }
 .pp-verified,.pp-unverified { display: flex; align-items: center; gap: 4px; }
 .pp-verified { color: #487151 !important; }
 .pp-verified svg { width: 12px; }
