@@ -151,6 +151,11 @@ an accessibility pass and a data-model rework before any backend work starts
 — see those files for the exact decisions (central medicine catalog,
 caregiver/pharmacist cardinality rules, single-patient seed data).
 
+**Post-implementation update:** after all steps above landed, the pharmacist
+role was removed from the app entirely (user request, "for now"). `PillPalRole`
+is `'patient' | 'caregiver'` only — see the note at the top of
+`00c-caregiver-pharmacist-relationships.md` for what changed.
+
 ## 6. Explicitly out of scope (flag if this assumption is wrong)
 
 - No real SMS/call integration (spec asks for *simulated* notices only — this

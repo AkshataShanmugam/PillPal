@@ -1,5 +1,14 @@
 # Step 00c — Caregiver/pharmacist relationship rules + simplified single-patient seed data
 
+> **Update (post-implementation):** after this step and the rest of the plan
+> were implemented, the user asked to remove the pharmacist role from the app
+> entirely "for now." `PillPalRole` is now `'patient' | 'caregiver'` only — no
+> pharmacist profile, no pharmacist UI, no pharmacist-specific cardinality
+> branch (a caregiver is still capped at one patient; that's the only rule
+> left). This doc is kept as-is below for historical context on the original
+> three-role design, in case pharmacist support is reintroduced later — it is
+> no longer an accurate description of the live code.
+
 ## Context
 
 Explicit decisions from the user, verbatim requirements to implement:
