@@ -63,7 +63,7 @@ export default function PillPalEntry({ profiles, onChooseDemo, onSignIn, onRegis
           <button type="submit" className="pp-entry-primary">{mode === 'register' ? 'Create profile' : 'Continue'} <ArrowRight /></button>
           <button type="button" className="pp-entry-secondary" onClick={() => { setMode('welcome'); setError('') }}>Back to sample profiles</button>
         </form>}
-        <p className="pp-demo-disclaimer">Demo only: profiles and changes reset when this page is reloaded. Phone lookup is not authentication—there is no OTP or account security. No SMS or calls are sent automatically.</p>
+        <p className="pp-demo-disclaimer">Demo only: data is saved in this browser only, not on a server. Phone lookup is not authentication—there is no OTP or account security. No SMS or calls are sent automatically.</p>
       </section>
     </main>
   )

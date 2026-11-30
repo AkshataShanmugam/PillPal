@@ -7,16 +7,23 @@ export type PillPalProfile = {
   role: PillPalRole
 }
 
-export type PillPalMedicine = {
+export type MedicineCatalogEntry = {
   id: string
   name: string
-  cue: string
   dose: string
+  photo: string
+}
+
+export type PillPalMedicine = {
+  id: string
+  catalogId: string
+  cue: string
   schedule: string
   nicknames: string
-  photo: string
   verifiedBy: string
 }
+
+export type MedicineDraft = { name: string; cue: string; dose: string; schedule: string; nicknames: string; photo: string }
 
 export type PillPalPatient = {
   id: string
@@ -42,29 +49,31 @@ export type PillPalRefill = {
 }
 
 export const initialProfiles: PillPalProfile[] = [
-  { id: 'patient-ravi-profile', name: 'Ravi Kumar', phone: '', role: 'patient' },
-  { id: 'caregiver-meera', name: 'Meera Shah', phone: '', role: 'caregiver' },
-  { id: 'caregiver-ajay', name: 'Ajay Shah', phone: '', role: 'caregiver' },
-  { id: 'pharmacist-leena', name: 'Leena Patel', phone: '', role: 'pharmacist' },
+  { id: 'patient-ravi-profile', name: 'Ravi Kumar', phone: '+919876500001', role: 'patient' },
+  { id: 'caregiver-meera', name: 'Meera Shah', phone: '+919876500002', role: 'caregiver' },
+  { id: 'caregiver-ajay', name: 'Ajay Shah', phone: '+919876500003', role: 'caregiver' },
+  { id: 'pharmacist-leena', name: 'Leena Patel', phone: '+919876500004', role: 'pharmacist' },
+]
+
+export const initialCatalog: MedicineCatalogEntry[] = [
+  { id: 'catalog-amlodipine-5mg', name: 'Amlodipine', dose: '5 mg', photo: '/placeholder.jpg' },
+  { id: 'catalog-metformin-500mg', name: 'Metformin', dose: '500 mg', photo: '/placeholder.jpg' },
+  { id: 'catalog-thyroxine-25mcg', name: 'Thyroxine', dose: '25 mcg', photo: '/placeholder.jpg' },
 ]
 
 export const initialPatients: PillPalPatient[] = [
   {
-    id: 'patient-ravi', name: 'Ravi Kumar', phone: '', language: 'Hindi', patientProfileId: 'patient-ravi-profile',
+    id: 'patient-ravi', name: 'Ravi Kumar', phone: '+919876500001', language: 'Hindi', patientProfileId: 'patient-ravi-profile',
     medicines: [
-      { id: 'ravi-amlo', name: 'Amlodipine', cue: 'Morning BP tablet', dose: '5 mg', schedule: 'Morning · after breakfast', nicknames: 'BP tablet, pressure medicine', photo: '', verifiedBy: 'Leena Patel' },
-      { id: 'ravi-met', name: 'Metformin', cue: 'Diabetes tablet', dose: '500 mg', schedule: 'Morning & evening · with food', nicknames: 'sugar tablet', photo: '', verifiedBy: 'Leena Patel' },
-      { id: 'ravi-thy', name: 'Thyroxine', cue: 'Thyroid tablet', dose: '25 mcg', schedule: 'Morning · before breakfast', nicknames: 'thyroid medicine', photo: '', verifiedBy: '' },
+      { id: 'ravi-amlo', catalogId: 'catalog-amlodipine-5mg', cue: 'Morning BP tablet', schedule: 'Morning · after breakfast', nicknames: 'BP tablet, pressure medicine', verifiedBy: 'Leena Patel' },
+      { id: 'ravi-met', catalogId: 'catalog-metformin-500mg', cue: 'Diabetes tablet', schedule: 'Morning & evening · with food', nicknames: 'sugar tablet', verifiedBy: 'Leena Patel' },
+      { id: 'ravi-thy', catalogId: 'catalog-thyroxine-25mcg', cue: 'Thyroid tablet', schedule: 'Morning · before breakfast', nicknames: 'thyroid medicine', verifiedBy: '' },
     ],
   },
-  { id: 'patient-sarita', name: 'Sarita Shah', phone: '', language: 'Marathi', patientProfileId: '', medicines: [] },
-  { id: 'patient-mohan', name: 'Mohan Shah', phone: '', language: 'English', patientProfileId: '', medicines: [] },
 ]
 
 export const initialPatientLinks: PillPalPatientLink[] = [
   { profileId: 'caregiver-meera', patientId: 'patient-ravi' },
   { profileId: 'caregiver-ajay', patientId: 'patient-ravi' },
   { profileId: 'pharmacist-leena', patientId: 'patient-ravi' },
-  { profileId: 'caregiver-meera', patientId: 'patient-sarita' },
-  { profileId: 'caregiver-ajay', patientId: 'patient-mohan' },
 ]

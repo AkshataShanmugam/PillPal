@@ -1,0 +1,37 @@
+Idea
+
+What was asked
+Describe a voice-first product idea for people in India. Say who has the problem, where and how often it hurts, and why speaking is the main way people would use your product.
+
+What your idea should cover
+The problem. One specific problem people in India face, for example paying an electricity bill or booking a clinic visit.
+Who has it, where and how often. The people who face it, the setting, and how often it hurts.
+The voice-first product. What people say to it and what it does, step by step.
+Why voice comes first. Why speaking is the main way people would use it, not a feature added on top.
+How the quality check works
+An AI check reads your idea when you submit. If it passes, Activity 1 is complete and Activity 2 unlocks on 13 Nov.
+It checks that this is a real, specific idea, not empty, a joke, gibberish or a copy of the question.
+It looks most at whether voice is essential to using your product, then at how specific the problem is.
+Between 50 and 500 words.
+
+
+Context
+1. The Problem:
+Elderly patients in India taking daily chronic medicines often cannot remember drug names, milligram strengths, or exact strip spellings, and struggle with tiny foil print. This combined with sudden dosage/medicine changes makes it difficult for them to keep track of their complete medicine list. Describing a pill by color, meal time, or rough memory makes standard pharmacy search bars and text apps hard to use when checking a dose or requesting a refill.
+
+2. Who Has It, Where, and How Often:
+Elderly parents and chronic-care patients (managing blood pressure, diabetes, or thyroid conditions), alongside their adult children or local chemists. It happens at home across Indian cities and towns—especially when older adults stay alone during the day while family members work.
+
+3. The Voice-First Product
+PillPal is a voice-led medication check and refill-request assistant linked to patient's prescribed medicine and family/chemist contact loop.
+
+Step 1: A family member or pharmacist sets up the patient's existing medicine list, for example, Amlodipine with a simple spoken labels such as "morning BP tablet" and the photo of the medicine strip/bottle, and so on for other medicines.
+
+Step 2: The patient taps one large mic button and speaks naturally in Hindi, Marathi, Tamil, Telugu or Hinglish—for example, "Meri subah wali BP ki goli khatam ho gayi hai" or "Saptutu endha medicine edukanum?"
+
+Step 3: The assistant matches the spoken cue against the patient's verified list, plays a clear voice read-back in their language, and displays the strip photo for visual confirmation.
+
+Step 4: If a refill is needed, it sends a structured photo-and-item refill request to the caregiver and local pharmacy on call + SMS for human verification—never guessing dosage changes or auto-paying.
+
+4. Why Voice Comes First
+Older adults who have visual impairments, limited dexterity, or limited English proficiency often struggle to type medication names or navigate cluttered interfaces. Enabling them to speak in their native language allows natural expression of their needs, provides immediate verbal feedback, and simplifies prescription refill requests without requiring typing. This supports the independence of older individuals throughout medication adjustments and the ordering process.
